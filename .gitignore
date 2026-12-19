@@ -1,0 +1,32 @@
+# --- 成品与含闭源/二进制的目录（不要进 git；需要时用 Release 附件或本地 dist\ 分发）---
+/dist/
+/artifacts/
+/materials/
+/legacy/
+/src-snapshot/
+
+# --- 闭源二进制 / 固件 ---
+/fw-module/bin/
+/fw-module/kmod/
+/fw-module/preinit/bin/
+/fw-module/firmware/*
+!/fw-module/firmware/README.txt
+
+# --- LSPosed 模块构建产物与签名 ---
+/m2-chooser/keystore/
+/m2-chooser/lsposed/classes/
+/m2-chooser/lsposed/dex/
+/m2-chooser/lsposed/out/
+
+# --- 工具链二进制（Android build-tools 等）---
+/tools/bin/
+__pycache__/
+*.pyc
+*.class
+
+# --- 其他 ---
+*.log
+*.tmp
+*.swp
+.DS_Store
+Thumbs.db

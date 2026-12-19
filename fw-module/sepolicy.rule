@@ -1,0 +1,8 @@
+# Kernel traverses /data/adb to the module firmware directory.
+# Without this the firmware loader hits
+#   avc: denied { search } for comm="kworker/u16:3" name="adb"
+#   scontext=u:r:kernel:s0 tcontext=u:object_r:adb_data_file:s0 tclass=dir
+# and every firmware request falls back to the stock file.
+allow kernel adb_data_file dir search
+# MiShare (platform_app_36) looks up the XOS Binder, labeled default_android_service.
+allow platform_app_36 default_android_service service_manager find

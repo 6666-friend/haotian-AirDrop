@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="airdrop.haotian.chooser">
+
+    <application
+        android:label="AirDrop Chooser Fix"
+        android:hasCode="true">
+
+        <meta-data
+            android:name="xposedmodule"
+            android:value="true" />
+        <meta-data
+            android:name="xposeddescription"
+            android:value="haotian: make the MIUI share panel's AirDrop entry open AirDropShareDialogActivity instead of the gallery/TransActivity hand-off" />
+        <meta-data
+            android:name="xposedminversion"
+            android:value="93" />
+        <meta-data
+            android:name="xposedscope"
+            android:value="com.android.intentresolver" />
+    </application>
+</manifest>

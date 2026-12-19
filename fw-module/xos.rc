@@ -1,0 +1,8 @@
+# Injected into init by controller.sh (injectrc) and started once the Wonder
+# stack is up. init restarts it if it exits. Not lazy: servicemanager only
+# starts VINTF-declared instances on demand.
+service haotian_xos /data/adb/modules/haotian_peach_fw/bin/xos_bridge --serve builtin
+    user root
+    group root inet vpn
+    seclabel u:r:ksu:s0
+    stdio_to_kmsg
