@@ -97,8 +97,9 @@ rm -f "$FW_STATE/skipped"
 # Other ABI drift (vendor module CRCs) is caught by insmod itself below.
 case "$(uname -r)" in
     "$KERNEL_BASE"|"$KERNEL_BASE"[!0-9]*) ;;
+    *"-$KERNEL_KMI-"*) ;;  # same GKI KMI generation: let insmod decide
     *) rm -f "$FW_STATE/pending"; disable_module
-       status "The kernel is no longer $KERNEL_BASE and needs a rebuild. Module disabled; stock firmware after reboot."; exit 0 ;;
+       status "The kernel is no longer $KERNEL_BASE (KMI $KERNEL_KMI) and needs a rebuild. Module disabled; stock firmware after reboot."; exit 0 ;;
 esac
 binder_published && { rm -f "$FW_STATE/pending"; status 'The system already has an XOS service; not loaded.'; exit 0; }
 
