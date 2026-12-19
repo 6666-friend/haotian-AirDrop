@@ -4,7 +4,7 @@
 """
 from pathlib import Path
 
-F = Path("/home/<user>/build/wonder-6.6/nl80211_ven_cmd.c")
+F = Path(str(Path.home()) + "/build/wonder-6.6/nl80211_ven_cmd.c")
 t = F.read_text()
 
 # fixed tx rate

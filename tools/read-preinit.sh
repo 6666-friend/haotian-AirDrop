@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-cd /home/<user>/build/miairdrop-ref || exit 1
+cd $HOME/build/miairdrop-ref || exit 1
 echo "=== module/preinit"
 ls -la module/preinit
 echo

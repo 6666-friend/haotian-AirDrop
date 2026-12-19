@@ -1,5 +1,5 @@
 #!/bin/bash
-H=/home/<user>/build/gki-6.6.57/include/net/cfg80211.h
+H=$HOME/build/gki-6.6.57/include/net/cfg80211.h
 echo "=== struct cfg80211_ops definition in $H"
 grep -n 'struct cfg80211_ops {' "$H"
 echo "=== guards inside the struct"

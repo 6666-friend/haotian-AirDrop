@@ -9,7 +9,7 @@
 #
 # Relocations emitted by LLVM are section-relative (".text + <offset>"), so the
 # addend is resolved back to the function symbol that lives at that offset.
-KO=${1:-/home/<user>/build/ko-out/qca_cld3_peach_v2.ko}
+KO=${1:-$HOME/build/ko-out/qca_cld3_peach_v2.ko}
 shift || true
 python3 - "$KO" "$@" <<'PY'
 import bisect

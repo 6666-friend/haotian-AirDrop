@@ -10,7 +10,7 @@ dp_rx_deliver_raw_passthru(), falling back to the old drop otherwise.
 """
 from pathlib import Path
 
-F = Path("/home/<user>/build/wlan-popsicle/qca-wifi-host-cmn/dp/wifi3.0/dp_rx_err.c")
+F = Path(str(Path.home()) + "/build/wlan-popsicle/qca-wifi-host-cmn/dp/wifi3.0/dp_rx_err.c")
 t = F.read_text()
 
 if "dp_wonder_rx_pn_raw" in t:

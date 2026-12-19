@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-T=/home/<user>/build/wlan-popsicle
+T=$HOME/build/wlan-popsicle
 cd "$T" || exit 1
 for s in "wt-init FAIL" "Wonder TX comp" "Wonder raw RX hdr" "Wonder raw TX hdr" \
          "wt peer caps" "ADD_STA_RSP status ok" "WonderTap fixed rate applied" \

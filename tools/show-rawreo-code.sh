@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-cd /home/<user>/build/wlan-popsicle || exit 1
+cd $HOME/build/wlan-popsicle || exit 1
 echo "=== wonder refs in dp_rx_err.c"
 grep -n 'wonder\|passthru' qca-wifi-host-cmn/dp/wifi3.0/dp_rx_err.c | head -30
 echo

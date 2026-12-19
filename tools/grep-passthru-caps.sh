@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-cd /home/<user>/build/wlan-popsicle || exit 1
+cd $HOME/build/wlan-popsicle || exit 1
 echo "=== passthru_caps uses"
 grep -rn 'passthru_caps' --include=*.c --include=*.h . | head -20
 echo

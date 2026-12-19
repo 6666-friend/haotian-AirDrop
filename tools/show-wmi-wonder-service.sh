@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-cd /home/<user>/build/wlan-popsicle || exit 1
+cd $HOME/build/wlan-popsicle || exit 1
 echo "=== wma_main.c around 5680-5700"
 sed -n '5675,5705p' qcacld-3.0/core/wma/src/wma_main.c
 echo

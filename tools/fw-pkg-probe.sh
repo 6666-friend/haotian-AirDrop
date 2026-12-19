@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-F="/mnt/c/Users/<user>/Downloads/CP_S9480ZCS6AZK1_CP37245363_MQB117346172_REV00_user_low_ship_MULTI_CERT.tar.md5.zip"
+WINHOME="${WINHOME:-/mnt/c/Users/${WINUSER:-$USER}}"
+F="$WINHOME/Downloads/CP_S9480ZCS6AZK1_CP37245363_MQB117346172_REV00_user_low_ship_MULTI_CERT.tar.md5.zip"
 ls -la "$F"
 echo
 file "$F"

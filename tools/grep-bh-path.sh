@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-cd /home/<user>/build/wlan-popsicle || exit 1
+cd $HOME/build/wlan-popsicle || exit 1
 echo "=== local_bh_disable / _bh locks in the wonder + passthrough paths"
 grep -rn 'local_bh_disable\|local_bh_enable' \
 	qcacld-3.0/core/hdd/src/wlan_hdd_wondertap.c \

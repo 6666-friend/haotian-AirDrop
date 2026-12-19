@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 from pathlib import Path
 
-F = Path("/home/<user>/build/wlan-popsicle/qcacld-3.0/core/hdd/src/wlan_hdd_wondertap.c")
+F = Path(str(Path.home()) + "/build/wlan-popsicle/qcacld-3.0/core/hdd/src/wlan_hdd_wondertap.c")
 t = F.read_text()
 old = "static bool wonder_rate_adaptation;\n"
 new = """/* haotian: the fixed VHT MCS 9 vdev rate is not ACKed by the iPad (unicast

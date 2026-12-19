@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-cd /home/<user>/build/wlan-popsicle || exit 1
+cd $HOME/build/wlan-popsicle || exit 1
 echo "=== qdf_status_t enum (first 20 values)"
 F=$(grep -rln 'QDF_STATUS_E_PROTO' --include=*.h qca-wifi-host-cmn/qdf/ | head -1)
 echo "file: $F"

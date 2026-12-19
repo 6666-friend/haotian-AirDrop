@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-cd /home/<user>/build/miairdrop-ref/kernel/patches || exit 1
+cd $HOME/build/miairdrop-ref/kernel/patches || exit 1
 echo "=== PN related in wlan.patch"
 grep -n -i 'pn_check\|pn error\|pn_error\|replay\|cipher' wlan.patch | head -20
 echo

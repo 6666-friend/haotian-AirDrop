@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-cd /home/<user>/build/wonder-6.6 || exit 1
+cd $HOME/build/wonder-6.6 || exit 1
 echo "=== wonder mac80211.c: chandef/width/chanctx"
 grep -n 'chandef\|chanctx\|width\|bandwidth' mac80211.c | head -30
 echo "=== vendor set freq callers: wonder_config?"

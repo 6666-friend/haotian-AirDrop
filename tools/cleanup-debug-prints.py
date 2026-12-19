@@ -16,7 +16,7 @@ def edit(path, pairs, must=True):
     p.write_text(t)
     print(("cleaned " if changed else "unchanged ") + path)
 
-Q = "/home/<user>/build/wlan-popsicle"
+Q = str(Path.home()) + "/build/wlan-popsicle"
 
 # --- dp_tx.c: drop our TX-completion print, restore dp_wonder_tx_trace ---
 edit(Q + "/qca-wifi-host-cmn/dp/wifi3.0/dp_tx.c", [
@@ -126,7 +126,7 @@ edit(Q + "/qcacld-3.0/core/hdd/src/wlan_hdd_main.c", [
 ])
 
 # --- wonder: remove the bw_override experiment ---
-p = Path("/home/<user>/build/wonder-6.6/nl80211_ven_cmd.c")
+p = Path(str(Path.home()) + "/build/wonder-6.6/nl80211_ven_cmd.c")
 t = p.read_text()
 for old, new in [
  ("""static int bw_override = -1;

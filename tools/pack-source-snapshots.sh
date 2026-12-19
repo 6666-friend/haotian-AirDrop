@@ -2,7 +2,7 @@
 set -eu
 OUT=/mnt/g/airdrop/src-snapshot
 mkdir -p "$OUT"
-cd /home/<user>/build
+cd $HOME/build
 echo "=== packing wlan-popsicle source"
 tar --exclude='*.o' --exclude='*.cmd' --exclude='*.ko' --exclude='*.mod' \
     --exclude='*.mod.c' --exclude='*.a' --exclude='*.symvers' --exclude='*.d' \

@@ -8,7 +8,7 @@ from pathlib import Path
 PATCH = Path("/mnt/g/airdrop/artifacts/wlan-new.patch").read_text()
 
 # ---------- dp_be_tx.c ----------
-F = Path("/home/<user>/build/wlan-popsicle/qca-wifi-host-cmn/dp/wifi3.0/be/dp_be_tx.c")
+F = Path(str(Path.home()) + "/build/wlan-popsicle/qca-wifi-host-cmn/dp/wifi3.0/be/dp_be_tx.c")
 t = F.read_text()
 if "wonder_ast_override" not in t:
     s = PATCH.index("+#ifdef WLAN_FEATURE_WONDER_PASSTHROUGH\n+/*\n+ * MiAirDrop: send a raw unicast data frame")
@@ -37,7 +37,7 @@ else:
     print("dp_be_tx.c already has ast override")
 
 # ---------- wlan_hdd_wondertap.c ----------
-F = Path("/home/<user>/build/wlan-popsicle/qcacld-3.0/core/hdd/src/wlan_hdd_wondertap.c")
+F = Path(str(Path.home()) + "/build/wlan-popsicle/qcacld-3.0/core/hdd/src/wlan_hdd_wondertap.c")
 t = F.read_text()
 if "wonder_rate_adaptation" not in t:
     t = t.replace("""	struct wt_rate_cache rate_mask;

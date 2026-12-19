@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-cd /home/<user>/build/wlan-popsicle || exit 1
+cd $HOME/build/wlan-popsicle || exit 1
 echo "=== qdf context name table"
 grep -rn 'kworke' --include=*.c --include=*.h . | head -5
 echo

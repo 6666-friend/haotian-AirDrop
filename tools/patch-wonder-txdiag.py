@@ -5,7 +5,7 @@
 """
 from pathlib import Path
 
-T = Path("/home/<user>/build/wlan-popsicle/qca-wifi-host-cmn/dp/wifi3.0/dp_tx.c")
+T = Path(str(Path.home()) + "/build/wlan-popsicle/qca-wifi-host-cmn/dp/wifi3.0/dp_tx.c")
 t = T.read_text()
 if "small frame beyond cap" not in t:
     old = """	count = qdf_atomic_inc_return(&counts[stage]);
@@ -28,7 +28,7 @@ if "small frame beyond cap" not in t:
 else:
     print("dp_tx.c already patched")
 
-W = Path("/home/<user>/build/wlan-popsicle/qcacld-3.0/core/wma/src/wma_wonder_passthru_peer.c")
+W = Path(str(Path.home()) + "/build/wlan-popsicle/qcacld-3.0/core/wma/src/wma_wonder_passthru_peer.c")
 w = W.read_text()
 if "ADD_STA_RSP status" not in w:
     old = """	} else if (QDF_IS_STATUS_SUCCESS(params->status)) {

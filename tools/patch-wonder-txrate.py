@@ -2,7 +2,7 @@
 """Log the rate/retry info of small TX frames from the firmware completion."""
 from pathlib import Path
 
-F = Path("/home/<user>/build/wlan-popsicle/qca-wifi-host-cmn/dp/wifi3.0/dp_tx.c")
+F = Path(str(Path.home()) + "/build/wlan-popsicle/qca-wifi-host-cmn/dp/wifi3.0/dp_tx.c")
 t = F.read_text()
 if "Wonder TX comp len" not in t:
     old = """#ifdef WLAN_FEATURE_WONDER_PASSTHROUGH

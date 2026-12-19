@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-D=/home/<user>/build/migallery
+D=$HOME/build/migallery
 mkdir -p "$D" && cd "$D" || exit 1
 unzip -o -q /mnt/g/airdrop/artifacts/device/MiGallery.apk 'classes*.dex' 2>/dev/null
 ls -la classes*.dex | head

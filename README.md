@@ -21,7 +21,7 @@ G:\airdrop\
 └── legacy\          早期 bring-up 产物（m1-stub、probes、probe-mod）
 ```
 
-> 源码快照的原始构建树在 WSL：`/home/<user>/build/{wlan-popsicle,wonder-6.6,gki-6.6.57,superproject,out-gki}`；
+> 源码快照的原始构建树在 WSL：`~/build/{wlan-popsicle,wonder-6.6,gki-6.6.57,superproject,out-gki}`；
 > 成品和校验见 `dist\`，完整清单见 `docs\INVENTORY.md`。
 
 | 文件 | 用途 |

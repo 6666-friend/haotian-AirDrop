@@ -1,4 +1,5 @@
 import struct
+import os
 import sys
 
 sys.path.insert(0, "/mnt/g/airdrop/tools")
@@ -8,7 +9,7 @@ spec = importlib.util.spec_from_file_location("lp", "/mnt/g/airdrop/tools/lpunpa
 lp = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(lp)
 
-img = lp.open_image("/home/<user>/build/fw-ap/super.img")
+img = lp.open_image(os.path.expanduser("~/build/fw-ap/super.img"))
 for off in (8192, 12288):
     head = img.read_at(off, 96)
     magic = struct.unpack_from("<I", head, 0)[0]

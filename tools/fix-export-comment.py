@@ -1,7 +1,7 @@
 import pathlib
 
 TARGETS = [
-    pathlib.Path("/home/<user>/build/wlan-popsicle/qcacld-3.0/core/hdd/src/wlan_hdd_wondertap.c"),
+    pathlib.Path(str(pathlib.Path.home()) + "/build/wlan-popsicle/qcacld-3.0/core/hdd/src/wlan_hdd_wondertap.c"),
     pathlib.Path("/mnt/g/airdrop/tools/patch-qcacld-wonder-export.py"),
 ]
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-cd /home/<user>/build/miairdrop-ref || exit 1
+cd $HOME/build/miairdrop-ref || exit 1
 echo "=== tools/build.py: fw_select build + module ids"
 sed -n '70,110p' tools/build.py
 echo "..."

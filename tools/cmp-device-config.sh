@@ -2,7 +2,7 @@
 # Compare layout-affecting Kconfig symbols between the device's own kernel
 # config (/proc/config.gz snapshot) and the local 6.6.57 build config.
 DEVCFG=/mnt/g/airdrop/artifacts/device/config.gz
-LOCAL=/home/<user>/build/out-gki/.config
+LOCAL=$HOME/build/out-gki/.config
 
 zcat "$DEVCFG" > /tmp/dev.config 2>/dev/null || cp "$DEVCFG" /tmp/dev.config
 

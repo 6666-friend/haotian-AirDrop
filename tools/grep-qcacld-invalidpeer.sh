@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-cd /home/<user>/build/wlan-popsicle || exit 1
+cd $HOME/build/wlan-popsicle || exit 1
 echo "=== invalid-peer"
 grep -rn 'invalid-peer' . 2>/dev/null | head -10
 echo

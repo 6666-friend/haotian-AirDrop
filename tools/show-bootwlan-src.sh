@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-cd /home/<user>/build/wlan-popsicle || exit 1
+cd $HOME/build/wlan-popsicle || exit 1
 F=qcacld-3.0/core/hdd/src/wlan_hdd_main.c
 echo "=== around 22940-23020"
 sed -n '22940,23020p' "$F"

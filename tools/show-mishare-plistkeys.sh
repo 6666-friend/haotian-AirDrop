@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-cd /home/<user>/build || exit 1
+cd $HOME/build || exit 1
 rm -rf /tmp/dex && mkdir -p /tmp/dex
 cd /tmp/dex
 unzip -o -q /mnt/g/airdrop/artifacts/mishare-5.5.2.apk 'classes*.dex' 2>/dev/null

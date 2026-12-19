@@ -7,7 +7,7 @@
 from pathlib import Path
 
 # 1) dp_tx.c completion print
-F = Path("/home/<user>/build/wlan-popsicle/qca-wifi-host-cmn/dp/wifi3.0/dp_tx.c")
+F = Path(str(Path.home()) + "/build/wlan-popsicle/qca-wifi-host-cmn/dp/wifi3.0/dp_tx.c")
 t = F.read_text()
 old = """	if (tx_desc->nbuf && qdf_nbuf_len(tx_desc->nbuf) < 160)
 		pr_info("Wonder TX comp len %u status %u cnt %u mcs %u bw %u peer %u tid %u\\n",
@@ -28,7 +28,7 @@ else:
     raise SystemExit("dp_tx.c anchor not found")
 
 # 2) peer caps result
-F = Path("/home/<user>/build/wlan-popsicle/qcacld-3.0/core/wma/src/wma_wonder_peer_caps.c")
+F = Path(str(Path.home()) + "/build/wlan-popsicle/qcacld-3.0/core/wma/src/wma_wonder_peer_caps.c")
 t = F.read_text()
 if "wt peer caps:" not in t:
     old = """out:
@@ -51,7 +51,7 @@ else:
     print("peer caps already")
 
 # 3) fixed rate applied
-F = Path("/home/<user>/build/wlan-popsicle/qcacld-3.0/core/hdd/src/wlan_hdd_wondertap.c")
+F = Path(str(Path.home()) + "/build/wlan-popsicle/qcacld-3.0/core/hdd/src/wlan_hdd_wondertap.c")
 t = F.read_text()
 if "WonderTap fixed rate applied" not in t:
     if "<linux/printk.h>" not in t:

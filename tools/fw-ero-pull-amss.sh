@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -u
 P=/mnt/ero/firmware/peach
-OUT=/home/<user>/build/fw-ap/s26u-fw
+OUT=$HOME/build/fw-ap/s26u-fw
 mkdir -p "$OUT"
 
 echo "=== /firmware/peach"

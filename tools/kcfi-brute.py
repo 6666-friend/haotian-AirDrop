@@ -12,8 +12,8 @@ import os
 import subprocess
 import tempfile
 
-CLANG = ("/home/<user>/build/superproject/prebuilts/clang/host/linux-x86/"
-         "clang-r510928/bin/clang")
+CLANG = (os.path.expanduser("~/build/superproject/prebuilts/clang/host/linux-x86/")
+         + "clang-r510928/bin/clang")
 TARGET = "0x3ebc0611"
 
 PTRS = ["struct device *", "struct pci_dev *", "void *", "struct platform_device *"]

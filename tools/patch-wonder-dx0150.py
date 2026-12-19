@@ -2,7 +2,7 @@
 """v0.15.0: print session maxTxPower / width for the passthrough peer."""
 from pathlib import Path
 
-F = Path("/home/<user>/build/wlan-popsicle/qcacld-3.0/core/wma/src/wma_wonder_peer_caps.c")
+F = Path(str(Path.home()) + "/build/wlan-popsicle/qcacld-3.0/core/wma/src/wma_wonder_peer_caps.c")
 t = F.read_text()
 old = """		pe_err("wt peer caps: width %u nss %u ht %d vht %d he %d mode %u",
 		       params->ch_width, params->nss, ht_enabled, vht_enabled,

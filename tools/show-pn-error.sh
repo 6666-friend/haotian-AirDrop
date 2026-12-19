@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-cd /home/<user>/build/wlan-popsicle || exit 1
+cd $HOME/build/wlan-popsicle || exit 1
 grep -rn 'discard rx due to PN error' --include=*.c . | head -3
 F=$(grep -rl 'discard rx due to PN error' --include=*.c . | head -1)
 echo "F=$F"

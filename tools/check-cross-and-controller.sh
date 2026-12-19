@@ -6,4 +6,4 @@ done
 ls -d /usr/aarch64-linux-gnu 2>/dev/null && echo "have sysroot /usr/aarch64-linux-gnu"
 echo
 echo "=== controller.sh firmware fallback section"
-sed -n '70,125p' /home/<user>/build/miairdrop-ref/module/controller.sh
+sed -n '70,125p' $HOME/build/miairdrop-ref/module/controller.sh

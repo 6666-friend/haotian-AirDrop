@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 from pathlib import Path
 
-F = Path("/home/<user>/build/wlan-popsicle/qca-wifi-host-cmn/dp/wifi3.0/be/dp_be_tx.c")
+F = Path(str(Path.home()) + "/build/wlan-popsicle/qca-wifi-host-cmn/dp/wifi3.0/be/dp_be_tx.c")
 t = F.read_text()
 old = """	dp_peer_unref_delete(peer, DP_MOD_ID_TX);
 }

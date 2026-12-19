@@ -3,9 +3,9 @@
 # which adds testmode_cmd/testmode_dump to struct cfg80211_ops (16 bytes) and
 # shifts every later field.  Our build appears to have it off -> ops layout mismatch.
 DEV=/mnt/g/airdrop/artifacts/device/stko/cfg80211.ko
-LOC=/home/<user>/build/out-gki/net/wireless/cfg80211.ko
+LOC=$HOME/build/out-gki/net/wireless/cfg80211.ko
 STOCK_QC=/mnt/g/airdrop/artifacts/device/stko/qca_cld3_peach_v2.ko
-OUR_QC=/home/<user>/build/ko-out/qca_cld3_peach_v2.ko
+OUR_QC=$HOME/build/ko-out/qca_cld3_peach_v2.ko
 
 for f in "$DEV" "$LOC"; do
     echo "===== $f"

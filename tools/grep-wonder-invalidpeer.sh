@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-cd /home/<user>/build/wonder-6.6 || exit 1
+cd $HOME/build/wonder-6.6 || exit 1
 echo "=== invalid-peer code"
 grep -rn 'invalid-peer' . | head -10
 echo

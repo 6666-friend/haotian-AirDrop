@@ -16,8 +16,8 @@ cp -f "$REL/service.sh" "$M/service.sh"
 ls -la "$M/bin" "$M/xos.rc" "$M/controller.sh" "$M/service.sh"
 
 echo "=== copy our kmods"
-cp -f /home/<user>/build/ko-out/qca_cld3_peach_v2.ko "$M/kmod/qca_cld3_peach_v2.ko"
-cp -f /home/<user>/build/ko-out/wonder.ko "$M/kmod/wonder.ko"
+cp -f $HOME/build/ko-out/qca_cld3_peach_v2.ko "$M/kmod/qca_cld3_peach_v2.ko"
+cp -f $HOME/build/ko-out/wonder.ko "$M/kmod/wonder.ko"
 ls -la "$M/kmod"
 
 echo "=== adapt xos.rc path"

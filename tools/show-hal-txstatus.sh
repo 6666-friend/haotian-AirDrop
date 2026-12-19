@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-cd /home/<user>/build/wlan-popsicle || exit 1
+cd $HOME/build/wlan-popsicle || exit 1
 grep -rn 'struct hal_tx_completion_status' --include=*.h . | head -5
 F=$(grep -rl 'struct hal_tx_completion_status {' --include=*.h . | head -1)
 echo "F=$F"

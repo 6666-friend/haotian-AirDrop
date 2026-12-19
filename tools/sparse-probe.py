@@ -1,7 +1,8 @@
 import struct
+import os
 import sys
 
-path = "/home/<user>/build/fw-ap/super.img"
+path = os.path.expanduser("~/build/fw-ap/super.img")
 with open(path, "rb") as f:
     hdr = f.read(28)
     (magic, major, minor, fhsz, chsz, blk, total_blks, total_chunks,

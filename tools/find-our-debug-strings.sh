@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-T=/home/<user>/build/wlan-popsicle
+T=$HOME/build/wlan-popsicle
 P=/mnt/g/airdrop/artifacts/wlan-new.patch
 for s in "wt-init FAIL" "Wonder raw invalid-peer RX" "Wonder REO input" "Wonder raw REO RX" \
          "Wonder TX trace" "Wonder TX comp" "Wonder raw RX hdr" "Wonder raw TX hdr" \

@@ -2,9 +2,9 @@
 # Mount the Samsung EROFS vendor.img with the WSL kernel (it has erofs),
 # list /firmware, and pull the WLAN firmware out.
 set -u
-V=/home/<user>/build/fw-ap/vendor.img
+V=$HOME/build/fw-ap/vendor.img
 M=/mnt/ero
-OUT=/home/<user>/build/fw-ap/s26u-fw
+OUT=$HOME/build/fw-ap/s26u-fw
 mkdir -p "$M" "$OUT"
 
 echo "=== erofs in /proc/filesystems"

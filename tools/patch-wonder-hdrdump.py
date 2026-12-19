@@ -6,7 +6,7 @@
 from pathlib import Path
 
 # --- RX: dp_rx.c dp_wonder_rx_invalid_peer
-F = Path("/home/<user>/build/wlan-popsicle/qca-wifi-host-cmn/dp/wifi3.0/dp_rx.c")
+F = Path(str(Path.home()) + "/build/wlan-popsicle/qca-wifi-host-cmn/dp/wifi3.0/dp_rx.c")
 t = F.read_text()
 if "Wonder raw RX hdr" not in t:
     old = """		qdf_nbuf_set_raw_frame(nbuf, 1);
@@ -24,7 +24,7 @@ else:
     print("dp_rx.c already")
 
 # --- TX: wlan_hdd_tx_rx.c hdd_hard_start_xmit_passthru
-F = Path("/home/<user>/build/wlan-popsicle/qcacld-3.0/core/hdd/src/wlan_hdd_tx_rx.c")
+F = Path(str(Path.home()) + "/build/wlan-popsicle/qcacld-3.0/core/hdd/src/wlan_hdd_tx_rx.c")
 t = F.read_text()
 if "Wonder raw TX hdr" not in t:
     if "<linux/printk.h>" not in t:

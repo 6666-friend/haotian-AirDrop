@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-cd /home/<user>/build/miairdrop-ref/kernel/patches || exit 1
+cd $HOME/build/miairdrop-ref/kernel/patches || exit 1
 echo "=== wonder mentions in xiaomi-kernel.patch"
 grep -n -i 'wonder' xiaomi-kernel.patch | head -30
 echo

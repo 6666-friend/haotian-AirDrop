@@ -59,9 +59,9 @@
 
 | 文件 | 大小 | sha256 | 来源（WSL） |
 |---|---|---|---|
-| `wlan-popsicle-src.tar.gz` | 48.7 MB | `410149188bdc44f4b41baf15394a5d0ca03a2c52618db25c93eb2280550cad84` | `/home/<user>/build/wlan-popsicle`（qcacld-3.0 + qca-wifi-host-cmn，已打补丁、清理调试打印） |
-| `wonder-6.6-src.tar.gz` | 42 KB | `7a3344ef00b96cb3bbd75ca7d5d96f1b1a78ea5f8fac3d9329573bc8bf270a85` | `/home/<user>/build/wonder-6.6` |
-| `miairdrop-ref-src.tar.gz` | 524 KB | `3a30b5f906c329b3b38a701731813d053ebc76bf366555726caaf9d2b2ef8852` | `/home/<user>/build/miairdrop-ref`（MiAirDrop 仓库检出的参考） |
+| `wlan-popsicle-src.tar.gz` | 48.7 MB | `410149188bdc44f4b41baf15394a5d0ca03a2c52618db25c93eb2280550cad84` | `~/build/wlan-popsicle`（qcacld-3.0 + qca-wifi-host-cmn，已打补丁、清理调试打印） |
+| `wonder-6.6-src.tar.gz` | 42 KB | `7a3344ef00b96cb3bbd75ca7d5d96f1b1a78ea5f8fac3d9329573bc8bf270a85` | `~/build/wonder-6.6` |
+| `miairdrop-ref-src.tar.gz` | 524 KB | `3a30b5f906c329b3b38a701731813d053ebc76bf366555726caaf9d2b2ef8852` | `~/build/miairdrop-ref`（MiAirDrop 仓库检出的参考） |
 
 > tar 包已排除 `.o/.cmd/.ko/.mod/.a/.symvers` 等构建产物。WSL 里还有构建树：
 > `gki-6.6.57`（1.8G，内核基准）、`superproject`（7.9G，prebuilts）、`out-gki`（2G，编译输出）、
@@ -105,8 +105,8 @@
 - `artifacts\fw-module\`：历次模块 zip（0.2.0 … 1.0.0）。
 - `artifacts\build\`、`build-6118\`：自编译 ko 副本（20.5 MB）。
 - `artifacts\hongkong18\`：18 系列固件相关。
-- `materials\`（23 GB，可删）：SAMFW 原始包（19 GB）、Payload Dumper（3.9 GB）、候选固件（`candidates\`）、
-  历史误放目录 `CUsers<user>\`。
+- `materials\`（23 GB，可删）：SAMFW 原始包（19 GB）、Payload Dumper（3.9 GB）、候选固件（`candidates\`），
+  以及一个历史误放的临时目录。
 - `legacy\`：`m1-stub`（早期 LSPosed 桩 / netagent / 反编译代码）、`probes`、`probe-mod`。
   注意：`legacy\m1-stub\keystore` 已复制到 `m2-chooser\keystore`，`m2-chooser\lsposed\build.ps1` 已改到新路径。
 - 旧的 `tools` 脚本里有少量仍写死 `G:\airdrop\candidates` / `G:\airdrop\m1-stub` 路径的（已归档到 materials / legacy），
@@ -121,7 +121,14 @@
 
 ## 9. 脱敏约定
 
-仓库里的设备标识已替换为占位符：`<serial>`（手机序列号）、`<phone-ip>`、`<wifi-ssid>`、
-`<ssid>`、`<ipad-mac>` / `<ipad-mac-hex>`、`<ap-bssid>`、`<mac>`、`<iPad>`（对端设备名）、
-`<user>`（Windows/WSL 用户名）。想对照原值请查本地未入库的 `materials/` 或原始 log。
+仓库里的**设备**标识已替换为占位符：`<serial>`（手机序列号）、`<phone-ip>`、`<wifi-ssid>`、
+`<ssid>`、`<ipad-mac>` / `<ipad-mac-hex>`、`<ap-bssid>`、`<mac>`、`<iPad>`（对端设备名）。
+想对照原值请查本地未入库的 `materials/` 或原始 log。
+
+**路径里的用户名不再写死**，脚本可以直接运行：
+- shell：`$HOME/build/...`（`tools/*.sh`）；Windows 用户目录用 `$WINHOME`（默认
+  `/mnt/c/Users/${WINUSER:-$USER}`，可按需 `export WINUSER=<你的 Windows 用户名>`）
+- python：`Path.home()` / `os.path.expanduser("~/...")`
+- 文档：写成 `~/build/...`
+
 协议常量（AWDL BSSID `00:25:00:ff:94:73`、示例 `aa:bb:cc:dd:ee:ff`、广播 `ff:ff:…`）保留。

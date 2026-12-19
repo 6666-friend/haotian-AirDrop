@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-cd /home/<user>/build/miairdrop-ref || exit 1
+cd $HOME/build/miairdrop-ref || exit 1
 echo "=== module/ tree"
 find module -maxdepth 2 -type f | sort | head -30
 echo

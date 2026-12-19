@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-cd /home/<user>/build/miairdrop-ref || exit 1
+cd $HOME/build/miairdrop-ref || exit 1
 echo "=== repo mentions"
 grep -rn 'Trampoline\|AirDropShare\|share sheet\|ShareSheet' README.md docs 2>/dev/null | head -20
 echo
