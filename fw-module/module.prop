@@ -1,6 +1,6 @@
 id=haotian_peach_fw
 name=haotian Peach WLAN firmware (AirDrop)
-version=1.0.1
-versionCode=101
+version=1.0.2
+versionCode=102
 author=airdrop-haotian
-description=AirDrop ("Share with Apple devices") for Xiaomi 15 Pro (haotian): passthrough-capable WLAN firmware + Wonder + XOS service. Tested with iPhone/iPad on iOS 26: send and receive both work. Older iOS (e.g. 12.5.8) can send to the phone, but may ignore a send from the phone. Requires the stock kernel 6.6.118-android15-8 (built for 6.6.118-android15-8-gf72a02f47f4b-abogki551678766-4k; same-KMI builds are allowed and validated by insmod) and KernelSU module preinit. If a boot does not complete, the next boot uses the stock firmware and the module disables itself.
+description=AirDrop ("Share with Apple devices") for Xiaomi 15 Pro (haotian): passthrough-capable WLAN firmware + Wonder + XOS service. Tested with iPhone/iPad on iOS 26: send and receive both work. Older iOS (e.g. 12.5.8) can send to the phone, but may ignore a send from the phone. Built for the GKI 6.6 android15-8 KMI (no exact kernel check: keeps working across system updates in the same KMI; insmod rejects a real ABI mismatch and restores the stock driver). Needs KernelSU module preinit. If a boot does not complete, the next boot uses the stock firmware and the module disables itself.

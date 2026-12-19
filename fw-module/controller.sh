@@ -93,14 +93,12 @@ if [ "$(cat /sys/module/firmware_class/parameters/path)" != "$FIRMWARE_DIR" ]; t
 fi
 rm -f "$FW_STATE/skipped"
 
-# Provider KOs are built for this kernel; a kernel change needs a rebuild.
-# Other ABI drift (vendor module CRCs) is caught by insmod itself below.
-case "$(uname -r)" in
-    "$KERNEL_BASE"|"$KERNEL_BASE"[!0-9]*) ;;
-    *"-$KERNEL_KMI-"*) ;;  # same GKI KMI generation: let insmod decide
-    *) rm -f "$FW_STATE/pending"; disable_module
-       status "The kernel is no longer $KERNEL_BASE (KMI $KERNEL_KMI) and needs a rebuild. Module disabled; stock firmware after reboot."; exit 0 ;;
-esac
+# Do not gate on the exact kernel string. Android keeps the GKI symbol CRCs
+# stable inside a KMI generation, so provider KOs built for the same KMI keep
+# loading after system updates (only unrelated vendor CRCs move). Try to load
+# and let insmod's ABI check (symbol CRCs) decide: on a real mismatch the
+# insmod failure path below restores the stock driver and disables the module.
+log "kernel $(uname -r); provider built for $KERNEL_BASE (KMI $KERNEL_KMI)"
 binder_published && { rm -f "$FW_STATE/pending"; status 'The system already has an XOS service; not loaded.'; exit 0; }
 
 wait_for 120 wlan_live || die 'stock WLAN not ready'
